@@ -1,23 +1,26 @@
 [build-system]
-requires = ["setuptools>=77"]
+# svd-patch: SVD files are generated and patched in build
+# (tools/build_svd.py)
+requires = ["setuptools>=77", "svd-patch>=0.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "svd-cortexm"
 # date of data snapshot: YYYY.M.D (PEP 440, no leading zeros),
 # another release in same day: YYYY.M.D.N
-version = "0.0.0"
+version = "2026.12.20"
 description = "SVD of ARM Cortex-M core peripherals (NVIC, SCB, SysTick, MPU, FPU, DWT, ...)"
 readme = "README.md"
 license = "MIT AND Apache-2.0"
-license-files = ["LICENSE"]
-requires-python = ">=3.9"
+license-files = ["LICENSE", "cmsis/LICENSE"]
+# minimum: Python of Debian stable (Debian 13: 3.13)
+requires-python = ">=3.13"
 authors = [
     { name = "Pavel Revak", email = "pavel.revak@gmail.com" }
 ]
 keywords = ["SVD", "CMSIS", "CORTEX-M", "ARM", "registers", "NVIC", "SCB"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Topic :: Software Development :: Embedded Systems",
     "Programming Language :: Python :: 3",
@@ -29,5 +32,9 @@ Homepage = "https://github.com/cortexm/svd-cortexm"
 [tool.setuptools.packages.find]
 include = ["svd_cortexm*"]
 
+# SVD files are added by build (setup.py), not as package data
 [tool.setuptools.package-data]
-"*" = ["*.svd", "*.toml"]
+"*" = ["*.json"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["*.svd"]
