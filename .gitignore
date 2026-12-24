@@ -1,6 +1,1 @@
 __pycache__/
-*.egg-info/
-build/
-dist/
-# SVD files built for editable install (tools/build_svd.py)
-svd_cortexm/*.svd

@@ -1,4 +1,0 @@
-# source distribution: CMSIS-Core headers, patches and build script
-graft cmsis
-graft patches
-include tools/build_svd.py

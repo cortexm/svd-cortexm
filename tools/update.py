@@ -1,11 +1,9 @@
-"""Download CMSIS-Core headers of pack listed in svd_cortexm/sources.json
+"""Download CMSIS-Core headers of pack listed in sources.json
 
 Headers with core peripherals of M-profile cores (core_cm*.h, core_sc*.h,
 core_starmc*.h) and license are taken from ARM.CMSIS pack on Keil pack
 server and stored in cmsis/ without changes, existing headers are replaced
 (headers removed from pack are deleted).
-
-SVD files are built from headers and patches by tools/build_svd.py.
 
 Usage:
     python3 tools/update.py
@@ -26,9 +24,8 @@ import zipfile
 
 PACK_SERVER = 'https://www.keil.com/pack/'
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PACKAGE_DIR = os.path.join(ROOT_DIR, 'svd_cortexm')
 CMSIS_DIR = os.path.join(ROOT_DIR, 'cmsis')
-SOURCES_FILE = os.path.join(PACKAGE_DIR, 'sources.json')
+SOURCES_FILE = os.path.join(ROOT_DIR, 'sources.json')
 INCLUDE_DIR = 'CMSIS/Core/Include/'
 HEADERS = ('core_cm*.h', 'core_sc*.h', 'core_starmc*.h')
 
@@ -90,7 +87,7 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__.splitlines()[0],
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog='\n'.join(__doc__.splitlines()[9:]))
+        epilog='\n'.join(__doc__.splitlines()[7:]))
     parser.add_argument(
         '--latest', action='store_true',
         help='print latest version on pack server')
@@ -104,7 +101,6 @@ def main():
         print(f"{source['pack']} {source['version']} latest {latest}{mark}")
         return
     update(source)
-    print("Build SVD files: python3 tools/build_svd.py")
 
 
 if __name__ == '__main__':
